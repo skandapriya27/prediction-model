@@ -1,0 +1,36 @@
+data:
+  input_excel: data/Forecasting Case-Study.xlsx
+  sample_csv: data/sample_sales.csv
+  output_dir: artifacts
+  raw_sheet_name: Sheet1
+training:
+  validation_days: 56
+  forecast_horizon: 56
+  random_seed: 42
+  arima:
+    order: [1, 1, 1]
+    seasonal_order: [1, 1, 1, 7]
+  prophet:
+    changepoint_prior_scale: 0.05
+    seasonality_mode: additive
+    yearly_seasonality: true
+    weekly_seasonality: true
+    daily_seasonality: false
+  xgboost:
+    params:
+      objective: reg:squarederror
+      n_estimators: 250
+      max_depth: 5
+      learning_rate: 0.05
+      subsample: 0.8
+      colsample_bytree: 0.8
+      random_state: 42
+    early_stopping_rounds: 20
+  lstm:
+    lookback: 30
+    epochs: 25
+    batch_size: 16
+    units: 64
+    dropout: 0.1
+logging:
+  level: INFO
